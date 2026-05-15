@@ -1,0 +1,197 @@
+﻿<Page x:Class="FitClub.Views.BodyMetricsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+      Background="{DynamicResource AppBgBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28,32,32">
+
+            <!-- Заголовок -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="График тела" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="Отслеживайте изменения вашего тела"
+                               FontSize="13" Foreground="{DynamicResource TextMutedBrush}"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="+ Добавить замер"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="AddMetric_Click"/>
+            </Grid>
+
+            <!-- Показатели -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Вес" FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WeightText" Text="—" FontSize="22" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentLightBrush}"/>
+                        <TextBlock x:Name="WeightDiff" Text="" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Талия" FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WaistText" Text="—" FontSize="22" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="WaistDiff" Text="" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Грудь" FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="ChestText" Text="—" FontSize="22" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="ChestDiff" Text="" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="6" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Бёдра" FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="HipsText" Text="—" FontSize="22" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="HipsDiff" Text="" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ИМТ карточка -->
+            <Border x:Name="BmiBorder" CornerRadius="10" Margin="0,0,0,16"
+                    Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource AccentBrush}"
+                            CornerRadius="10,0,0,10" Padding="16">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="ИМТ" FontSize="12" Foreground="#B2DFCC"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="BmiValue" FontSize="30" FontWeight="Bold"
+                                       Foreground="White" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="BmiCategory" FontSize="11" Foreground="#B2DFCC"
+                                       HorizontalAlignment="Center" TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="16,12">
+                        <TextBlock Text="💡 Рекомендация" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentBrush}"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock x:Name="BmiAdvice" FontSize="13"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- График -->
+            <Border Style="{StaticResource CardStyle}" Height="200" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Динамика веса" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <lvc:CartesianChart Grid.Row="1"
+                                        x:Name="WeightChart"
+                                        Series="{Binding Series}"
+                                        XAxes="{Binding XAxes}"
+                                        YAxes="{Binding YAxes}"/>
+                </Grid>
+            </Border>
+
+            <!-- История -->
+            <TextBlock Text="История замеров" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       Margin="0,0,0,14"/>
+
+            <Border Style="{StaticResource CardStyle}" Padding="0" Height="220">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="MetricsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="0,0,0,1" Padding="20,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Date}"
+                                                   FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Bmi}"
+                                                   FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentLightBrush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Notes}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Weight}"
+                                                   FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentBrush}"
+                                                   Margin="0,0,12,0"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Waist}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="0,0,12,0"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding Chest}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="0,0,12,0"/>
+                                        <TextBlock Grid.Column="6" Text="{Binding Hips}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <TextBlock x:Name="EmptyText" Text="Замеров пока нет"
+                       FontSize="14" Foreground="{DynamicResource TextMutedBrush}"
+                       HorizontalAlignment="Center" Margin="0,32,0,0"
+                       Visibility="Collapsed"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

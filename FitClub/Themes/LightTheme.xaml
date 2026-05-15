@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="AppBg">#F4F6F8</Color>
+    <Color x:Key="SidebarBg">#FFFFFF</Color>
+    <Color x:Key="CardBg">#FFFFFF</Color>
+    <Color x:Key="CardBorder">#E2E5EC</Color>
+    <Color x:Key="Accent">#1D9E75</Color>
+    <Color x:Key="AccentLight">#0F6E56</Color>
+    <Color x:Key="TextPrimary">#1A1D2E</Color>
+    <Color x:Key="TextSecondary">#555870</Color>
+    <Color x:Key="TextMuted">#9B9FB5</Color>
+    <Color x:Key="NavActive">#E1F5EE</Color>
+
+    <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBg}"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBg}"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="{StaticResource CardBg}"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="{StaticResource CardBorder}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource AccentLight}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}"/>
+    <SolidColorBrush x:Key="NavActiveBrush" Color="{StaticResource NavActive}"/>
+
+</ResourceDictionary>
