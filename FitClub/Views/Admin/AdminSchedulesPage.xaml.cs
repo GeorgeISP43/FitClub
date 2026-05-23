@@ -137,17 +137,25 @@ namespace FitClub.Views.Admin
             var btn = (Button)sender;
             string id = btn.Tag?.ToString() ?? "";
 
-            var result = MessageBox.Show("Удалить слот расписания?", "Подтверждение",
-                MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            var result = MessageBox.Show("Удалить слот расписания? Все записи на это занятие также будут удалены.",
+                "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
             if (result != MessageBoxResult.Yes) return;
 
             try
             {
+                // Сначала удаляем все записи на это расписание
+                await SupabaseService.Client
+                    .From<Booking>()
+                    .Filter("schedule_id", Supabase.Postgrest.Constants.Operator.Equals, id)
+                    .Delete();
+
+                // Потом удаляем само расписание
                 await SupabaseService.Client
                     .From<Schedule>()
                     .Filter("id", Supabase.Postgrest.Constants.Operator.Equals, id)
                     .Delete();
+
                 await LoadData();
             }
             catch (Exception ex)
